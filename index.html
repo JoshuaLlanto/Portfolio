@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua B. Llanto - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy-dark: #0a1628;
+            --navy-medium: #1a2942;
+            --navy-light: #2a3f5f;
+            --gray-dark: #2d3748;
+            --gray-medium: #4a5568;
+            --gray-light: #718096;
+            --gray-lighter: #cbd5e0;
+            --gray-bg: #f7fafc;
+            --white: #ffffff;
+            --accent-blue: #3b82f6;
+            --accent-light: #60a5fa;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-light);
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-medium) 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        nav .logo {
+            color: var(--white);
+            font-size: 2em;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #60a5fa, #3b82f6, #2563eb, #60a5fa);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+            text-transform: uppercase;
+            position: relative;
+            filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.4));
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        nav .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+            border-radius: 2px;
+            animation: underlineGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes underlineGlow {
+            0%, 100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 1;
+                box-shadow: 0 0 10px var(--accent-blue);
+            }
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 10px;
+        }
+
+        nav ul li button {
+            background: none;
+            border: none;
+            color: var(--gray-lighter);
+            font-size: 0.95em;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        nav ul li button::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li button:hover {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--white);
+        }
+
+        nav ul li button:hover::before {
+            width: 70%;
+        }
+
+        nav ul li button.active {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--white);
+        }
+
+        nav ul li button.active::before {
+            width: 70%;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 30px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+
+        /* Homepage Section */
+        .homepage-content {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            padding: 80px 50px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .profile-image-container {
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .profile-image {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-blue);
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.3),
+                        0 8px 24px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+        }
+
+        .homepage-content h1 {
+            background: linear-gradient(135deg, var(--white), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .homepage-content .course {
+            color: var(--gray-lighter);
+            font-size: 1.4em;
+            margin-bottom: 35px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .homepage-content .intro {
+            font-size: 1.15em;
+            color: var(--gray-light);
+            line-height: 1.9;
+            max-width: 850px;
+            margin: 0 auto 35px;
+        }
+
+        .homepage-content .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            font-size: 1em;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-light));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        /* About Me Section */
+        .about-content {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .about-content h2 {
+            background: linear-gradient(135deg, var(--white), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .about-content h3 {
+            color: var(--accent-light);
+            margin-top: 40px;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        .about-content p {
+            font-size: 1.1em;
+            color: var(--gray-light);
+            margin-bottom: 25px;
+            line-height: 1.9;
+        }
+
+        .skills-interests {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-blue), var(--accent-light));
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.2);
+        }
+
+        .skill-category h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-light);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: rgba(59, 130, 246, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* Projects Section */
+        .projects-content h2 {
+            background: linear-gradient(135deg, var(--white), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5em;
+            margin-bottom: 45px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px rgba(59, 130, 246, 0.3);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        .project-image-container {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            background: var(--navy-medium);
+            position: relative;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.08);
+        }
+
+        .project-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            background: linear-gradient(135deg, var(--navy-medium), var(--navy-light));
+            color: var(--gray-medium);
+        }
+
+        .project-card h3 {
+            color: var(--white);
+            font-size: 1.5em;
+            margin: 25px 25px 15px;
+            font-weight: 600;
+        }
+
+        .project-card p {
+            color: var(--gray-light);
+            line-height: 1.8;
+            margin: 0 25px 20px;
+            font-size: 0.98em;
+        }
+
+        .project-card > div:last-child {
+            padding: 20px 25px 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .project-tag {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-light);
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 500;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-content h2 {
+            background: linear-gradient(135deg, var(--white), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5em;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .contact-content .intro-text {
+            text-align: center;
+            font-size: 1.15em;
+            color: var(--gray-light);
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 35px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.04);
+            border-color: var(--accent-blue);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.2);
+        }
+
+        .contact-item h3 {
+            color: var(--white);
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .contact-item a {
+            color: var(--accent-light);
+            text-decoration: none;
+            font-size: 1.05em;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--white);
+        }
+
+        .interests-box {
+            margin-top: 50px;
+            text-align: center;
+            padding: 40px;
+            background: rgba(59, 130, 246, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .interests-box p:first-child {
+            color: var(--accent-light);
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .interests-box p:last-child {
+            color: var(--gray-light);
+            line-height: 1.9;
+            font-size: 1.05em;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 22, 40, 0.8);
+            backdrop-filter: blur(10px);
+            color: var(--gray-light);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 80px;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav .container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav .logo {
+                font-size: 1.8em;
+            }
+
+            .homepage-content h1 {
+                font-size: 2.5em;
+            }
+
+            .homepage-content {
+                padding: 50px 30px;
+            }
+
+            .about-content,
+            .contact-content {
+                padding: 30px 25px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main-content {
+                padding: 0 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav .logo {
+                font-size: 1.5em;
+                letter-spacing: 1px;
+            }
+
+            .homepage-content h1 {
+                font-size: 2em;
+            }
+
+            .profile-image {
+                width: 180px;
+                height: 180px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">Welcome</div>
+            <ul>
+                <li><button class="nav-btn active" data-page="home">Home</button></li>
+                <li><button class="nav-btn" data-page="about">About</button></li>
+                <li><button class="nav-btn" data-page="projects">Projects</button></li>
+                <li><button class="nav-btn" data-page="contact">Contact</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="main-content">
+        <!-- Homepage -->
+        <div id="home" class="page active">
+            <div class="homepage-content">
+                <div class="profile-image-container">
+                    <img src="images\Profile.jpg" alt="Joshua B. Llanto" class="profile-image" id="profileImg">
+                </div>
+                <h1>Joshua B. Llanto</h1>
+                <p class="course">BS Information Technology Student</p>
+                <p class="intro">
+                    Passionate IT student with a focus on web development and innovative tech solutions. 
+                    Combining technical expertise with creative problem-solving to build impactful digital experiences. 
+                    Currently exploring the intersection of education and technology to create meaningful solutions.
+                </p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary nav-btn" data-page="projects">View My Work</button>
+                    <button class="btn btn-secondary nav-btn" data-page="contact">Get In Touch</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Me -->
+        <div id="about" class="page">
+            <div class="about-content">
+                <h2>About Me</h2>
+                <p>
+                    I am a motivated learner who thrives in collaborative environments and is eager to contribute insights to team projects. 
+                    My journey in technology began with a strong foundation in business through my ABM background at Laguna Senior High School, 
+                    where I graduated with High Honors. This unique combination has equipped me with both analytical and creative skills that 
+                    I now apply to web development and IT solutions.
+                </p>
+                <p>
+                    Currently pursuing my Bachelor of Science in Information Technology at Laguna State Polytechnic University, I'm focused 
+                    on expanding my expertise in web development, database management, and software engineering. I believe in continuous 
+                    learning and staying updated with the latest technologies to deliver innovative solutions.
+                </p>
+
+                <h3>Skills & Interests</h3>
+                <div class="skills-interests">
+                    <div class="skill-category">
+                        <h4>Programming & Development</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">HTML</span>
+                            <span class="skill-tag">CSS</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">Python</span>
+        
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>Design & UI/UX</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Adobe XD</span>
+                            <span class="skill-tag">UI/UX Design</span>
+                            <span class="skill-tag">Logo Design</span>
+                         
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>Database Management</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">MySQL Workbench</span>
+                            <span class="skill-tag">Supabase</span>
+                         
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>Areas of Interest</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Web Development</span>
+                            <span class="skill-tag">Problem Solving</span>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects or Activities -->
+        <div id="projects" class="page">
+            <div class="projects-content">
+                <h2>Projects & Activities</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-image-container">
+                            <img src="images\Papo's.png" alt="Karenderya UI/UX Design" class="project-image">
+                        </div>
+                        <h3>UI/UX Design for Karenderya</h3>
+                        <p>
+                            Designed a comprehensive user interface and experience for a local karenderya (eatery) client using Adobe XD. 
+                            The project focused on creating an intuitive navigation system and modern aesthetics that would appeal to 
+                            customers while maintaining the authentic feel of a traditional Filipino eatery. The design included menu 
+                            browsing, order placement, and customer feedback features.
+                        </p>
+                        <div>
+                            <span class="project-tag">Adobe XD</span>
+                            <span class="project-tag">UI/UX Design</span>
+                            <span class="project-tag">Client Project</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image-container">
+                            <img src="images\Protected.png" alt="ProtecED Web Application" class="project-image">
+                        </div>
+                        <h3>ProtecED - Web Application</h3>
+                        <p>
+                            Developed a web application aimed at enhancing educational protection and safety measures for students and 
+                            institutions. ProtecED provides tools for monitoring student wellbeing, reporting safety concerns, and 
+                            facilitating communication between students, parents, and school administrators. Built using HTML, CSS, 
+                            and JavaScript with a focus on user-friendly interface and accessibility.
+                        </p>
+                        <div>
+                            <span class="project-tag">Web Development</span>
+                            <span class="project-tag">HTML/CSS/JS</span>
+                            <span class="project-tag">Education</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div id="contact" class="page">
+            <div class="contact-content">
+                <h2>Contact Me</h2>
+                <p class="intro-text">
+                    I'm always open to discussing new opportunities, collaborations, or just chatting about technology. 
+                    Feel free to reach out through any of the following channels:
+                </p>
+                
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <h3>📧 Email</h3>
+                        <a href="mailto:joshuallanto859@gmail.com">joshuallanto859@gmail.com</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <h3>📱 Phone</h3>
+                        <a href="tel:09074619451">09074619451</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <h3>💻 GitHub</h3>
+                        <a href="https://github.com/JoshuaLlanto" target="_blank">github.com/JoshuaLlanto</a>
+                    </div>
+                </div>
+
+                <div class="interests-box">
+                    <p>I'm particularly interested in:</p>
+                    <p>
+                        Internship Opportunities • Project Collaborations • Freelance Work • Technical Discussions
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Joshua B. Llanto. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const pages = document.querySelectorAll('.page');
+
+        navButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetPage = button.getAttribute('data-page');
+                
+                // Remove active class from all nav buttons
+                navButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Hide all pages
+                pages.forEach(page => page.classList.remove('active'));
+                
+                // Show target page
+                document.getElementById(targetPage).classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Image error handling - show placeholder if image fails to load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle profile image
+            const profileImg = document.getElementById('profileImg');
+            if (profileImg) {
+                profileImg.onerror = function() {
+                    this.style.display = 'none';
+                    const container = this.parentElement;
+                    container.innerHTML = '<div class="project-image-placeholder">👤</div>';
+                };
+            }
+
+            // Handle project images
+            const projectImages = document.querySelectorAll('.project-image');
+            projectImages.forEach(img => {
+                img.onerror = function() {
+                    this.style.display = 'none';
+                    const container = this.parentElement;
+                    container.innerHTML = '<div class="project-image-placeholder">📁</div>';
+                };
+            });
+        });
+    </script>
+</body>
+</html>
